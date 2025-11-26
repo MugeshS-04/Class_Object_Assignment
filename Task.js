@@ -9,7 +9,7 @@ class Student {
     #age
     #marks
     #phno
-    reg_time
+    #reg_time
     constructor(name, rollno, dept, unv_loc, gender, age, marks, phno) {
         this.#name = name
         this.#rollno = rollno
@@ -18,12 +18,12 @@ class Student {
         this.#age = age
         this.#marks = marks
         this.#phno = phno
-        this.reg_time = DateTime.now().toFormat("yyyy-MM-dd HH:mm:ss z")
+        this.#reg_time = DateTime.now()
         this.setlocation(unv_loc)
     }
     
     getDetails() {
-        return {name : this.#name, rollno : this.#rollno, dept : this.#dept, age : this.#age, gender : this.#gender, marks : this.#marks, phno : this.#phno, reg_time : this.reg_time}
+        return {name : this.#name, rollno : this.#rollno, dept : this.#dept, age : this.#age, gender : this.#gender, marks : this.#marks, phno : this.#phno, reg_time : this.#reg_time.toFormat("yyyy-MM-dd HH:mm:ss z")}
     }
 
     getMarks() {
@@ -38,17 +38,14 @@ class Student {
     {
         if(unv_loc == "india")
         {
-            let obj = DateTime.fromFormat(this.reg_time, "yyyy-MM-dd HH:mm:ss z")
-            this.reg_time = obj.setZone("Asia/Kolkata").toFormat("yyyy-MM-dd HH:mm:ss z")
+            this.#reg_time = this.#reg_time.setZone("Asia/Kolkata")
         }
         else if(unv_loc == "america")
         {
-            let obj = DateTime.fromFormat(this.reg_time, "yyyy-MM-dd HH:mm:ss z")
-            this.reg_time = obj.setZone("America/Los_Angeles").toFormat("yyyy-MM-dd HH:mm:ss z")
+            this.#reg_time = this.#reg_time.setZone("America/Los_Angeles")
         }
         else{
-            let obj = DateTime.fromFormat(this.reg_time, "yyyy-MM-dd HH:mm:ss z")
-            this.reg_time = obj.setZone("UTC").toFormat("yyyy-MM-dd HH:mm:ss z")
+            this.#reg_time = this.#reg_time.setZone("UTC")
         }
     }
 
@@ -61,7 +58,7 @@ stud1.setlocation()
 stud1.setMarks({OS : 45});
 stud1.setlocation("america")
 console.log(stud1.getDetails())
-stud1.setlocation("utc")
+stud1.setlocation("india")
 console.log(stud1.getDetails())
 console.log(stud1.getMarks())
 
